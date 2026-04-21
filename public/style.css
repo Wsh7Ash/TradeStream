@@ -1,0 +1,142 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: #0a0e27;
+  color: #fff;
+  min-height: 100vh;
+}
+
+.header {
+  background: linear-gradient(90deg, #1a237e 0%, #0d47a1 100%);
+  padding: 20px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header h1 {
+  font-size: 28px;
+  font-weight: 300;
+  letter-spacing: 1px;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+button {
+  padding: 10px 20px;
+  background: #00c853;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+button:hover { background: #00b248; }
+button.subscribed { background: #ff1744; }
+
+.status {
+  font-size: 13px;
+  padding: 6px 12px;
+  border-radius: 4px;
+  background: #37474f;
+}
+
+.status.connected { background: #00c853; }
+
+.container {
+  padding: 30px 40px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+
+.stocks-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 15px;
+}
+
+.stock-card {
+  background: linear-gradient(135deg, #1a237e 0%, #283593 100%);
+  padding: 20px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.stock-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.stock-card.active::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: #00e676;
+}
+
+.stock-symbol {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.stock-price {
+  font-size: 28px;
+  font-weight: 300;
+  margin-bottom: 8px;
+}
+
+.stock-change {
+  font-size: 14px;
+  font-weight: 500;
+  padding: 4px 8px;
+  border-radius: 4px;
+  display: inline-block;
+}
+
+.stock-change.up {
+  background: rgba(0, 200, 83, 0.2);
+  color: #00e676;
+}
+
+.stock-change.down {
+  background: rgba(255, 23, 68, 0.2);
+  color: #ff1744;
+}
+
+.stock-volume {
+  font-size: 12px;
+  color: #90a4ae;
+  margin-top: 8px;
+}
+
+.chart-container {
+  background: #1a237e;
+  border-radius: 12px;
+  padding: 20px;
+  min-height: 400px;
+}
+
+#chart {
+  width: 100%;
+  height: 360px;
+}
+
+@media (max-width: 900px) {
+  .container {
+    grid-template-columns: 1fr;
+  }
+}
